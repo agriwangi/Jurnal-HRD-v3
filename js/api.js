@@ -12,6 +12,10 @@
 
   // Peta pemanggilan lama → rute server
   var RUTE = { mtCall: "jurnal", mtSlipCall: "slip", mtKarirCall: "karir" };
+  // Fungsi publik (tanpa sesi) dikirim ke rute "publik"; daftar harus sama dengan MT_FN_PUBLIK_ di backend
+  var PUBLIK = ["mtInfoPublik", "mtLogin", "mtMintaKodeAkun", "mtSetPasswordAkun", "mtOwnerLogin", "mtOwnerVerifikasi",
+    "mtInfoTarif", "mtKebijakan", "mtDaftar", "mtKirimUlangKodeDaftar", "mtVerifikasiDaftar", "mtStatusPendaftaran",
+    "mtBuatTagihanDaftar", "mtKirimBuktiDaftar"];
 
   function kirim(body) {
     if (!URL_EXEC || /GANTI_/.test(URL_EXEC)) {
@@ -50,6 +54,7 @@
 
   function panggil(metode, args) {
     if (metode === "getModulKlien") return muatModul(args[0]);
+    if (PUBLIK.indexOf(metode) >= 0) return kirim({ route: "publik", fn: metode, args: args || [] });
     var rute = RUTE[metode];
     if (!rute) return Promise.reject(new Error("Fungsi tidak tersedia di v3.0: " + metode));
     var body;
