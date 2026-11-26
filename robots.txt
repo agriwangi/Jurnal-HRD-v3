@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /slip.html
+Disallow: /sw.js
+
+# Ganti domain di baris Sitemap saat custom domain dipasang (lihat PANDUAN-INSTALASI.md)
+Sitemap: https://GANTI-DOMAIN-ANDA/sitemap.xml

@@ -1,0 +1,6 @@
+/* Jurnal HRD v3.0.0 — aksesibilitas: fokus keyboard terlihat & hormati pengaturan "kurangi animasi".
+   Tidak mengubah tampilan normal (fokus mouse/sentuh tetap seperti semula). */
+:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

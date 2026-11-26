@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/karir-boot.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lowongan Kerja — Jurnal HRD</title>
+<meta name="description" content="Lowongan kerja terbaru dari perusahaan. Lihat posisi yang dibuka dan daftar secara online.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<link rel="stylesheet" href="css/a11y.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#111827">
+  <script src="js/pwa.js" defer></script>
+<style>
+:root{--bg:#f4f6fb;--kartu:#fff;--teks:#1d2433;--redup:#667085;--garis:#e3e7ef;--aksen:#1f6feb;--aksen2:#e8f0fe;--ok:#16794a;--okbg:#e7f6ee;--bahaya:#c0362c;--bahayabg:#fdecea;--warn:#9a6700;--warnbg:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141c;--kartu:#171e29;--teks:#e6eaf2;--redup:#98a2b3;--garis:#2a3342;--aksen:#5b9cff;--aksen2:#1b2b45;--ok:#5fd39a;--okbg:#14301f;--bahaya:#ff8a80;--bahayabg:#3a1714;--warn:#f0c14b;--warnbg:#3a2f10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--teks);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--kartu);border-bottom:1px solid var(--garis);padding:14px 16px;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{font-size:17px;margin:0}
+header small{color:var(--redup)}
+.wrap{max-width:760px;margin:0 auto}
+main{padding:16px}
+.tab{display:flex;gap:6px;margin:0 0 14px}
+.tab button{flex:1}
+button,.btn{appearance:none;border:1px solid var(--garis);background:var(--kartu);color:var(--teks);padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer;min-height:44px}
+button.utama{background:var(--aksen);border-color:var(--aksen);color:#fff;font-weight:600}
+button.aktif{background:var(--aksen2);border-color:var(--aksen);color:var(--aksen);font-weight:600}
+button:disabled{opacity:.55;cursor:not-allowed}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px;margin-bottom:12px}
+.kartu h2{font-size:17px;margin:0 0 4px}
+.kartu h3{font-size:15px;margin:14px 0 6px}
+.meta{color:var(--redup);font-size:13px}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--aksen2);color:var(--aksen);font-size:12px;margin:2px 4px 2px 0}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--garis);border-radius:10px;background:var(--kartu);color:var(--teks);font:inherit;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media (min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
+.cek{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.cek input{width:20px;min-height:20px;margin-top:3px;flex:none}
+.pesan{padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}
+.pesan.err{background:var(--bahayabg);color:var(--bahaya)}
+.pesan.ok{background:var(--okbg);color:var(--ok)}
+.pesan.info{background:var(--aksen2);color:var(--aksen)}
+.pesan.warn{background:var(--warnbg);color:var(--warn)}
+.baris{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.berkas{border:1px dashed var(--garis);border-radius:10px;padding:10px;margin-top:8px}
+.berkas .st{font-size:12px;color:var(--redup)}
+.kode{font-size:26px;font-weight:800;letter-spacing:2px;text-align:center;padding:10px;border-radius:10px;background:var(--aksen2);color:var(--aksen)}
+.timer{font-size:28px;font-weight:800;text-align:center}
+.timer.kritis{color:var(--bahaya)}
+.bar{height:6px;background:var(--garis);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.bar>i{display:block;height:100%;background:var(--aksen);transition:width 1s linear}
+.opsi{display:block;border:1px solid var(--garis);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer;font-weight:400}
+.opsi input{width:auto;min-height:auto;margin-right:8px}
+.opsi.pilih{border-color:var(--aksen);background:var(--aksen2)}
+.pre{white-space:pre-wrap}
+#offline{display:none;background:var(--warnbg);color:var(--warn);text-align:center;padding:8px;font-size:13px}
+.sembunyi{display:none!important}
+footer{color:var(--redup);font-size:12px;text-align:center;padding:24px 16px}
+</style>
+</head>
+<body>
+<div id="offline">Koneksi internet terputus — jawaban/lamaran akan dikirim setelah tersambung kembali.</div>
+<header><div class="wrap"><div><h1 id="hNama">Halaman Karir</h1><small id="hSub">Lowongan kerja</small></div></div></header>
+<main><div class="wrap" id="isi"><div class="kartu">Memuat…</div></div></main>
+<footer>Data Anda diproses sesuai UU No. 27/2022 tentang Pelindungan Data Pribadi. Didukung Jurnal HRD.</footer>
+<script src="js/karir-inline-1.js" defer></script>
+</body>
+</html>

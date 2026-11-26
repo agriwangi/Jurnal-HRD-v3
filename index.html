@@ -1,0 +1,227 @@
+<!-- ═══ HALAMAN 2: JURNAL HRD (tampilan utama, tidak berubah) ═══ -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <script src="js/config.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/api.js"></script>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jurnal HRD — Absensi, Payroll & Rekrutmen untuk Perusahaan Indonesia</title>
+  <meta name="description" content="Jurnal HRD: absensi selfie dan lokasi, cuti, lembur, payroll lengkap dengan BPJS dan PPh 21 TER, rekrutmen, dan slip gaji digital. Data tiap perusahaan terpisah. Coba gratis 1 bulan.">
+  <meta name="keywords" content="aplikasi HRD, aplikasi absensi, absensi selfie, aplikasi payroll, PPh 21 TER, BPJS, rekrutmen, slip gaji digital">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Jurnal HRD">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jurnal HRD">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Jurnal HRD — Absensi, Payroll & Rekrutmen">
+  <meta property="og:description" content="Absensi selfie, payroll BPJS & PPh 21 TER, rekrutmen, dan slip gaji digital dalam satu aplikasi.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jurnal HRD — Absensi, Payroll & Rekrutmen">
+  <meta name="twitter:description" content="Absensi selfie, payroll BPJS & PPh 21 TER, dan rekrutmen dalam satu aplikasi.">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Jurnal HRD","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS, Windows, macOS","inLanguage":"id-ID","description":"Aplikasi HRD: absensi selfie dan lokasi, cuti, lembur, payroll dengan BPJS dan PPh 21 TER, rekrutmen, dan slip gaji digital.","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR","description":"Gratis 1 bulan untuk maksimal 10 karyawan"}}
+  </script>
+  <!-- PERMINTAAN KANG: bisa dipasang sebagai aplikasi di laptop, tablet, dan HP (Android & iOS).
+       Manifest (manifest.webmanifest), ikon (assets/icons), dan service worker (sw.js) dilayani
+       sebagai berkas terpisah dari hosting statis. Tombol "Tambahkan ke Layar Utama" ada di js/app.js. -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#111827">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/a11y.css">
+  <link rel="stylesheet" href="css/tampilan.css">
+  <script src="js/pwa.js" defer></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Jurnal HRD">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/vendor/bootstrap-icons.css">
+  <!-- Peta interaktif Titik Area Kerja (Leaflet + OpenStreetMap) — PERMINTAAN KANG: gratis, tanpa API key -->
+  <link rel="stylesheet" href="/css/vendor/leaflet.css">
+  <script src="/js/vendor/leaflet.js" defer></script>
+  <script src="/js/vendor/bootstrap.bundle.min.js" defer></script>
+  <!-- Untuk fitur barcode Kode Registrasi Aset (cetak/unduh label aset) -->
+  <script src="/js/vendor/JsBarcode.all.min.js" defer></script>
+  <!-- Untuk fitur Unduh PDF di halaman Struktur Organisasi (screenshot bagan -> jadi 1 file PDF) -->
+  <link rel="stylesheet" href="css/tema.css">
+  <script src="js/loader.js" defer></script>
+  <script src="js/tampilan.js" defer></script>
+  <script src="js/jurnal-inline-1.js" defer></script>
+</head>
+<body>
+  <noscript>
+    <main style="max-width:880px;margin:0 auto;padding:32px 16px;font-family:Inter,system-ui,sans-serif;line-height:1.6">
+      <h1>Jurnal HRD — Absensi, Payroll &amp; Rekrutmen untuk Perusahaan Indonesia</h1>
+      <p>Kelola data karyawan, absensi selfie dengan lokasi, cuti, lembur, surat, hingga hitung gaji lengkap dengan BPJS dan PPh 21 TER. Setiap perusahaan memiliki data sendiri yang terpisah. Gratis 1 bulan untuk maksimal 10 karyawan.</p>
+      <h2>Fitur utama</h2>
+      <ul>
+        <li>Absensi selfie dan lokasi dari HP karyawan, dengan radius area kerja.</li>
+        <li>Payroll lengkap: BPJS, PPh 21 TER, lembur, approval berjenjang, file transfer bank, dan slip gaji digital.</li>
+        <li>Rekrutmen dan halaman karir per perusahaan.</li>
+      </ul>
+      <p>Aplikasi ini membutuhkan JavaScript untuk berfungsi penuh. Aktifkan JavaScript di browser Anda.</p>
+    </main>
+  </noscript>
+
+  <!-- ══════════ TOAST CONTAINER ══════════ -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ══════════ GLOBAL LOADING OVERLAY ══════════ -->
+  <div id="globalLoader" class="global-loader d-none">
+    <div class="spinner-border" role="status"></div>
+  </div>
+
+  <!-- ══════════ HALAMAN PUBLIK (Beranda, Masuk, Daftar, Pembayaran, Status, Kebijakan) ══════════
+       MULTI-PERUSAHAAN v2.0: isi dibangun oleh blok MTX (JavaScript.html). Login lama "email saja"
+       diganti satu layar Masuk untuk semua perusahaan. -->
+  <div id="view-login" class="mt-root"></div>
+
+  <!-- ══════════ MAIN APP SHELL (Admin/HRD/Pimpinan) ══════════ -->
+  <div id="view-admin-shell" class="app-shell d-none">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        
+          <i class="bi bi-journal-check"></i> <span>Jurnal HRD</span>
+        
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- v2.0 PERMINTAAN KANG: 13 menu digabung dalam satu halaman "Administrasi" (lihat blok MTX).
+             Item menu aslinya tetap ada (disembunyikan) supaya kode lama yang memakainya tetap jalan. -->
+        <a href="#" class="nav-item active" data-page="administrasi"><i class="bi bi-grid-3x3-gap"></i><span>Administrasi</span></a>
+        <div class="d-none" id="mtNavAsliAdministrasi">
+          <a href="#" class="nav-item" data-page="dashboard"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+          <a href="#" class="nav-item" data-page="karyawan"><i class="bi bi-people"></i><span>Data Karyawan</span></a>
+          <a href="#" class="nav-item" data-page="aset"><i class="bi bi-box-seam"></i><span>Data Aset</span></a>
+          <a href="#" class="nav-item" data-page="absensi"><i class="bi bi-calendar-check"></i><span>Absensi & Cuti</span><span class="nav-badge d-none" id="badgeCuti">0</span></a>
+          <a href="#" class="nav-item" data-page="titikarea"><i class="bi bi-geo-alt"></i><span>Titik Area Kerja</span></a>
+          <a href="#" class="nav-item" data-page="disiplin"><i class="bi bi-exclamation-triangle"></i><span>Disiplin / SP</span></a>
+          <a href="#" class="nav-item" data-page="payroll"><i class="bi bi-calculator"></i><span>Payroll</span></a>
+          <a href="#" class="nav-item" data-page="surat"><i class="bi bi-file-earmark-text"></i><span>Generator Surat</span></a>
+          <a href="#" class="nav-item" data-page="laporan"><i class="bi bi-graph-up"></i><span>Laporan & Target</span></a>
+          <a href="#" class="nav-item" data-page="struktur"><i class="bi bi-diagram-3"></i><span>Struktur Organisasi</span></a>
+          <a href="#" class="nav-item" data-page="flowchart"><i class="bi bi-bezier2"></i><span>Flowchart Builder</span></a>
+          <a href="#" class="nav-item" data-page="direktori"><i class="bi bi-collection"></i><span>Direktori Fungsi</span></a>
+          <a href="#" class="nav-item" data-page="audittrail"><i class="bi bi-shield-check"></i><span>Audit Trail</span></a>
+        </div>
+        <!-- PERMINTAAN KANG: modul Payroll digabung — menu "Hitung Payroll" (lihat PayrollJS.html) -->
+        <a href="#" class="nav-item" data-page="hitungpayroll"><i class="bi bi-cash-stack"></i><span>Hitung Payroll</span></a>
+        <a href="#" class="nav-item" data-page="headline"><i class="bi bi-newspaper"></i><span>Headline News</span></a>
+        <a href="#" class="nav-item" data-page="panduan"><i class="bi bi-life-preserver"></i><span>Panduan Penggunaan</span></a>
+        <a href="#" class="nav-item nav-item-admin-only" data-page="pengaturan"><i class="bi bi-gear"></i><span>Pengaturan</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar-circle" id="sidebarAvatar">-</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebarUserName">-</div>
+            <div class="sidebar-user-role" id="sidebarUserRole">-</div>
+          </div>
+        </div>
+        <a href="#" id="btnLogout" class="sidebar-logout"><i class="bi bi-box-arrow-right"></i> Keluar</a>
+      </div>
+    </aside>
+
+    <!-- Off-canvas overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main -->
+    <div class="app-main">
+      <header class="topbar">
+        <button class="btn-hamburger" id="btnHamburger" aria-label="Buka menu navigasi"><i class="bi bi-list"></i></button>
+        <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+        <div class="topbar-filters" id="topbarFilters"></div>
+        <div class="topbar-actions">
+          <button class="btn-icon" id="btnDarkMode" aria-label="Ganti mode terang/gelap"><i class="bi bi-moon-stars"></i></button>
+          <button class="btn-icon position-relative" id="btnNotif" aria-label="Notifikasi"><i class="bi bi-bell"></i><span class="notif-dot d-none"></span></button>
+          <div class="avatar-circle avatar-sm" id="topbarAvatar">-</div>
+        </div>
+      </header>
+
+      <main class="content-area" id="contentArea">
+        <div id="page-administrasi" class="page-section"></div>
+        <div id="page-dashboard" class="page-section d-none"></div>
+        <div id="page-karyawan" class="page-section d-none"></div>
+        <div id="page-aset" class="page-section d-none"></div>
+        <div id="page-absensi" class="page-section d-none"></div>
+        <div id="page-titikarea" class="page-section d-none"></div>
+        <div id="page-disiplin" class="page-section d-none"></div>
+        <div id="page-payroll" class="page-section d-none"></div>
+        <div id="page-hitungpayroll" class="page-section d-none"></div>
+        <div id="page-surat" class="page-section d-none"></div>
+        <div id="page-laporan" class="page-section d-none"></div>
+        <div id="page-headline" class="page-section d-none"></div>
+        <div id="page-struktur" class="page-section d-none"></div>
+        <div id="page-flowchart" class="page-section d-none"></div>
+        <div id="page-direktori" class="page-section d-none"></div>
+        <div id="page-audittrail" class="page-section d-none"></div>
+        <div id="page-panduan" class="page-section d-none"></div>
+        <div id="page-pengaturan" class="page-section d-none"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ══════════ EMPLOYEE SELF-SERVICE SHELL ══════════ -->
+  <div id="view-employee-shell" class="employee-shell d-none">
+    <header class="emp-topbar">
+      <div class="emp-topbar-logo">
+      
+        <i class="bi bi-journal-check"></i> Jurnal HRD
+      
+    </div>
+      <h1 class="emp-topbar-title" id="empTopbarTitle">Dashboard Saya</h1>
+      <div class="emp-topbar-actions">
+        <button class="btn-icon position-relative" id="empBtnNotif" aria-label="Notifikasi"><i class="bi bi-bell"></i><span class="notif-dot d-none"></span></button>
+        <div class="avatar-circle avatar-sm" id="empTopbarAvatar">-</div>
+      </div>
+    </header>
+
+    <main class="emp-content" id="empContentArea">
+      <div id="emp-page-home" class="page-section"></div>
+      <div id="emp-page-absensi" class="page-section d-none"></div>
+      <div id="emp-page-cuti" class="page-section d-none"></div>
+      <div id="emp-page-slip" class="page-section d-none"></div>
+      <div id="emp-page-profil" class="page-section d-none"></div>
+    </main>
+
+    <nav class="emp-bottom-nav">
+      <a href="#" class="emp-nav-item active" data-emp-page="home"><i class="bi bi-house"></i><span>Home</span></a>
+      <a href="#" class="emp-nav-item" data-emp-page="absensi"><i class="bi bi-camera"></i><span>Absensi</span></a>
+      <a href="#" class="emp-nav-item" data-emp-page="cuti"><i class="bi bi-calendar-event"></i><span>Cuti</span></a>
+      <a href="#" class="emp-nav-item" data-emp-page="slip"><i class="bi bi-receipt"></i><span>Slip Gaji</span></a>
+      <a href="#" class="emp-nav-item" data-emp-page="profil"><i class="bi bi-person"></i><span>Profil</span></a>
+    </nav>
+  </div>
+
+  <!-- ══════════ GENERIC MODAL HOST ══════════ -->
+  <div class="modal-backdrop-custom d-none" id="modalBackdrop"></div>
+  <div class="slideover" id="genericSlideover">
+    <div class="slideover-header">
+      <h3 id="slideoverTitle">Form</h3>
+      <button class="btn-icon" id="btnCloseSlideover" aria-label="Tutup panel"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="slideover-body" id="slideoverBody"></div>
+    <div class="slideover-footer" id="slideoverFooter"></div>
+  </div>
+
+  <div class="modal-box" id="genericModal">
+    <div class="modal-box-header">
+      <h3 id="modalTitle">Dialog</h3>
+      <button class="btn-icon" id="btnCloseModal" aria-label="Tutup dialog"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-box-body" id="modalBody"></div>
+    <div class="modal-box-footer" id="modalFooter"></div>
+  </div>
+
+  <script src="js/app.min.js" defer></script>
+</body>
+</html>

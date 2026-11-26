@@ -1,0 +1,1 @@
+window.__KARIR_URL__ = (function(){var p=new URLSearchParams(location.search);return {kode:(p.get("k")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6),perusahaan:"",tes:(p.get("tes")||"").replace(/[^a-f0-9]/gi,"").slice(0,60)};})();
